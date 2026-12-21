@@ -25,7 +25,7 @@ img{display:block;max-width:100%}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:56px;background:
  radial-gradient(1200px 700px at 75% 20%,rgba(214,174,85,.16),transparent 60%),radial-gradient(900px 600px at 10% 90%,rgba(214,174,85,.10),transparent 60%),#08080a}
 #stage:before{content:'';position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d6ae55' stroke-width='1'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E")}
-#phone{position:relative;width:392px;height:min(850px,calc(100vh - 40px));border-radius:46px;background:var(--bg);overflow:hidden;
+#phone{position:relative;color:var(--ink);width:392px;height:min(850px,calc(100vh - 40px));border-radius:46px;background:var(--bg);overflow:hidden;
  box-shadow:0 0 0 11px #1b1b20,0 0 0 12px #3a3326,0 50px 120px -30px rgba(0,0,0,.9),0 0 90px -20px rgba(214,174,85,.35);isolation:isolate}
 #app{position:absolute;inset:0;overflow:hidden}
 #side-note{position:relative;width:300px;color:#efe6d2}
@@ -371,6 +371,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .net:before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;left:-120px;top:-160px;background:radial-gradient(circle,rgba(214,174,85,.38),transparent 65%);animation:fl 7s ease-in-out infinite alternate}
 @keyframes fl{to{transform:translate(60px,40px)}}
 .net>*{position:relative}
+.net>.cur-sw{position:absolute}
 .net small{color:#bfae86;font-size:12px}
 .net .big{font-size:34px;font-weight:800;margin:4px 0 2px;letter-spacing:-.5px}
 .net .row{display:flex;gap:10px;margin-top:14px}
