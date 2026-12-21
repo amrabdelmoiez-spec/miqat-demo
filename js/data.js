@@ -60,6 +60,7 @@ function seed(){
   if(extra.paid!=null)o.paid=extra.paid;else if(status==='done')o.paid=o.price;else if(status==='processing')o.paid=Math.round(o.price*.5);
   if(extra.note)o.notes.push({by:'رهف العريقي',t:extra.note,ts:ts+D*.2});
   s.orders.push(o);return o};
+ mk('hajj','c8',30,'done',{pay:'bank'});mk('umrah','c6',29,'done',{pay:'bank'});mk('flight','c7',29,'done',{price:1240,data:{from:'عدن',to:'جدة'}});mk('umrah','c5',27,'done',{pay:'exch'});mk('bus','c9',25,'done',{pay:'cash'});mk('umrah','c2',23,'done',{pay:'cash'});mk('flight','c1',18,'done',{price:1420,pay:'bank',data:{from:'صنعاء',to:'الرياض'}});mk('bus','c3',14,'done',{pay:'cash'});
  mk('umrah','c4',28,'done',{pay:'exch'});mk('bus','c2',26,'done',{pay:'cash'});mk('flight','c6',24,'done',{price:1380,data:{from:'الرياض',to:'عدن'}});
  mk('umrah','c3',21,'done');mk('hajj','c5',19,'processing',{pay:'bank',paid:9250});mk('bus','c7',16,'done',{pay:'cash',data:{from:'عدن',to:'جدة'}});
  mk('flight','c8',13,'processing',{price:1150,data:{from:'صنعاء',to:'القاهرة'},note:'تم حجز مبدئي على رحلة الثلاثاء'});mk('umrah','c9',11,'rejected',{note:'الإقامة منتهية الصلاحية'});
@@ -72,19 +73,19 @@ function seed(){
  const L=(a,c,amt,side)=>({a,c,r:s.settings.currencies.find(x=>x.code===c).rate,dr:side==='d'?amt:0,cr:side==='c'?amt:0});
  E(dAgo(32),'opening','قيد افتتاحي — رأس المال',[L('1111','SAR',45000,'d'),L('1111','YER',2800000,'d'),L('1121','YER',4200000,'d'),L('1122','USD',6000,'d'),L('1123','SAR',38000,'d'),L('3101','SAR',45000+20000+30000+22500+38000,'c')]);
  const revAcc={umrah:'4101',hajj:'4102',flight:'4103',bus:'4104'};
- const costPct={umrah:.62,hajj:.78,flight:.86,bus:.7};const supOf={umrah:'2111',hajj:'2114',flight:'2113',bus:'2112'};
+ const costPct={umrah:.4,hajj:.66,flight:.82,bus:.58};const supOf={umrah:'2111',hajj:'2114',flight:'2113',bus:'2112'};
  s.orders.forEach(o=>{if(['new','review','rejected','edit'].includes(o.status)||!o.price)return;const d=new Date(o.ts+86400000*.5).toISOString().slice(0,10);
   E(d,'sale','فاتورة مبيعات — طلب #'+o.no+' '+o.name,[L('113-'+o.cid,'SAR',o.price,'d'),L(revAcc[o.svc],'SAR',o.price,'c')],'#'+o.no);
   const cost=Math.round(o.price*costPct[o.svc]);E(d,'purchase','مشتريات — تكلفة طلب #'+o.no,[L('5105','SAR',cost,'d'),L(supOf[o.svc],'SAR',cost,'c')],'#'+o.no);
   if(o.paid){const acc=o.pay==='cash'?'1111':o.pay==='bank'?'1123':'1111';E(d,'receipt','سند قبض — '+o.name+' طلب #'+o.no,[L(acc,'SAR',o.paid,'d'),L('113-'+o.cid,'SAR',o.paid,'c')],'R-'+(s.seq.rcpt++));}
  });
- E(dAgo(27),'expense','إيجار المكتب — شهر',[L('5102','SAR',3500,'d'),L('1111','SAR',3500,'c')],'P-'+(s.seq.pay++));
- E(dAgo(20),'expense','كهرباء وإنترنت',[L('5103','YER',92000,'d'),L('1111','YER',92000,'c')],'P-'+(s.seq.pay++));
- E(dAgo(15),'expense','حملة إعلانية — موسم العمرة',[L('5104','USD',320,'d'),L('1122','USD',320,'c')],'P-'+(s.seq.pay++));
+ E(dAgo(27),'expense','إيجار المكتب — شهر',[L('5102','SAR',1800,'d'),L('1111','SAR',1800,'c')],'P-'+(s.seq.pay++));
+ E(dAgo(20),'expense','كهرباء وإنترنت',[L('5103','YER',42000,'d'),L('1111','YER',42000,'c')],'P-'+(s.seq.pay++));
+ E(dAgo(15),'expense','حملة إعلانية — موسم العمرة',[L('5104','USD',150,'d'),L('1122','USD',150,'c')],'P-'+(s.seq.pay++));
  E(dAgo(8),'payment','سند صرف — دفعة لوكيل التأشيرات',[L('2111','SAR',1800,'d'),L('1123','SAR',1800,'c')],'P-'+(s.seq.pay++));
  E(dAgo(7),'payment','سند صرف — دفعة لشركة النقل',[L('2112','SAR',300,'d'),L('1111','SAR',300,'c')],'P-'+(s.seq.pay++));
  E(dAgo(9),'payment','سلفة موظف — أمين الصبري',[L('2211','SAR',500,'d'),L('1111','SAR',500,'c')],'P-'+(s.seq.pay++));
- E(dAgo(5),'expense','رواتب الموظفين',[L('5101','YER',1350000,'d'),L('1121','YER',1350000,'c')],'P-'+(s.seq.pay++));
+ E(dAgo(5),'expense','رواتب الموظفين',[L('5101','YER',420000,'d'),L('1121','YER',420000,'c')],'P-'+(s.seq.pay++));
  E(dAgo(5),'expense','عمولة بنكية',[L('5106','SAR',45,'d'),L('1123','SAR',45,'c')],'P-'+(s.seq.pay++));
  E(dAgo(4),'revenue','إيراد عمولة — تحويل أموال',[L('1111','SAR',350,'d'),L('4501','SAR',350,'c')],'R-'+(s.seq.rcpt++));
  E(dAgo(3),'transfer','تحويل من الصندوق إلى بنك الراجحي',[L('1123','SAR',10000,'d'),L('1111','SAR',10000,'c')]);

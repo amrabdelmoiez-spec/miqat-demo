@@ -66,7 +66,7 @@ V.cSvc=p=>{const s=svcOf(p.id);if(!M.form||M.form.svc!==p.id||(p.edit||null)!==M
  return{html:`<div class="scroll" style="padding-bottom:calc(var(--sb) + 120px)"><div class="f-hero"><div class="im" style="${svcBg(s)}"></div><button class="ib back" data-x="back">${ic('back')}</button><div class="ft"><b>${esc(s.name)}</b><span>${esc(s.desc||'')}</span></div></div>
  <div class="sec" style="margin-top:6px">
  ${o&&o.editReq?`<div class="alert rv" style="margin-bottom:14px">${ic('alert')}<div><b>مطلوب تعديل من الإدارة:</b><br>${esc(o.editReq)}</div></div>`:''}
- <div class="alert info rv" style="--i:1;margin-bottom:16px">${ic('info')}<div>مدة التنفيذ المتوقعة: <b>${esc(s.days||'—')}</b>. <a class="lnk" data-x="autofill">تجربة سريعة: املأ البيانات تلقائياً</a></div></div>
+ <div class="alert info rv" data-x="autofill" style="--i:1;margin-bottom:16px;cursor:pointer">${ic('info')}<div>مدة التنفيذ المتوقعة: <b>${esc(s.days||'—')}</b>.<br><span class="lnk" style="text-decoration:underline">✨ تجربة سريعة: اضغط هنا لملء البيانات تلقائياً</span></div></div>
  ${s.fields.map((f,i)=>fieldHtml(f,F,i)).join('')}
  <div class="fld rv" style="--i:${s.fields.length+2}"><label>ملاحظات (اختياري)</label><textarea class="inp" data-fv="__note" placeholder="أي تفاصيل إضافية تحب توصلها لنا">${esc(F.vals.__note||'')}</textarea></div>
  <div class="price rv" style="--i:${s.fields.length+3};margin:6px 0 16px"><div class="pr"><div><small>${s.mode==='quote'&&!(o&&o.price)?'السعر المبدئي (تحدده الإدارة بعد المراجعة)':'السعر حسب تسعيرة الإدارة'}</small><div class="big" id="pBig">${money(price,F.cur)}</div></div><div style="text-align:left"><small>يشمل</small><div style="font-size:12px;color:#e6d8b6">رسوم الخدمة</div></div></div>

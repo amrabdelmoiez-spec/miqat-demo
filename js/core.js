@@ -75,7 +75,7 @@ const ago=ts=>{const s=(Date.now()-ts)/1000;if(s<60)return 'الآن';if(s<3600)
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 /* ---------- store ---------- */
-const KEY='miqat_demo_v1';
+const KEY='miqat_demo_v2';
 let S;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){/* quota: drop uploaded images, keep data */try{const c=JSON.parse(JSON.stringify(S));c.orders.forEach(o=>o.docs.forEach(d=>{if(d.src&&d.src.startsWith('data:'))d.src=''}));localStorage.setItem(KEY,JSON.stringify(c))}catch(_){}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return null}
@@ -95,7 +95,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.act,
 function burst(){const c=$('#fx');const ph=$('#phone');c.width=ph.clientWidth*2;c.height=ph.clientHeight*2;const x=c.getContext&&c.getContext('2d');if(!x)return;x.scale(2,2);const W=ph.clientWidth,H=ph.clientHeight;
  const cols=['#f7e5a8','#d6ae55','#a57a2c','#ffffff','#1d9a68'];const ps=[...Array(140)].map(()=>({x:W/2,y:H*.38,vx:(Math.random()-.5)*12,vy:Math.random()*-13-3,s:Math.random()*6+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0],sh:Math.random()<.5}));
  let f=0;(function tick(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-f/110);if(p.sh){x.beginPath();x.moveTo(0,-p.s);x.lineTo(p.s*.35,0);x.lineTo(0,p.s);x.lineTo(-p.s*.35,0);x.fill()}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<120)requestAnimationFrame(tick);else x.clearRect(0,0,W,H)})()}
-function countUp(root=document){$$('[data-count]',root).forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';const t0=performance.now(),dur=1100;(function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=nf(to*e,dec)+suf;if(k<1)requestAnimationFrame(f)})(t0)})}
+function countUp(root=document){$$('[data-count]',root).forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';const t0=performance.now(),dur=1100;el.textContent=nf(0,dec)+suf;(function f(){const k=Math.min(1,Math.max(0,(performance.now()-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=nf(k>=1?to:to*e,dec)+suf;if(k<1)requestAnimationFrame(f)})();setTimeout(()=>{el.textContent=nf(to,dec)+suf},dur+150)})}
 
 /* ---------- sheet ---------- */
 let shT;
