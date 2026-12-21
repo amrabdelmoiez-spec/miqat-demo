@@ -48,7 +48,7 @@ function seed(){
  S=s;
  // orders
  const mk=(svc,cid,daysAgo,status,extra={})=>{const sv=s.services.find(x=>x.id===svc),c=s.customers.find(x=>x.id===cid);const ts=now-daysAgo*D-Math.random()*D*.6;
-  const o={id:uid(),no:s.seq.order++,cid,name:c.name,phone:c.phone,svc,ts,status,price:extra.price||sv.price,cur:extra.cur||'SAR',pay:extra.pay||'bank',paid:0,data:{},docs:[],notes:[],log:[{s:'new',ts,by:'العميل'}],seen:true,editReq:''};
+  const o={id:uid(),no:s.seq.order++,cid,name:c.name,phone:c.phone,svc,ts,status,price:extra.price!=null?extra.price:sv.price,cur:extra.cur||'SAR',pay:extra.pay||'bank',paid:0,data:{},docs:[],notes:[],log:[{s:'new',ts,by:'العميل'}],seen:true,editReq:''};
   sv.fields.forEach(f=>{if(f.t==='file'){const n=f.multi||1;for(let i=0;i<n;i++)o.docs.push({k:f.k,label:f.l+(n>1?' '+(i+1):''),gen:f.gen==='pass'?'':f.gen,who:c.name,src:f.gen==='pass'?'img/passport.jpg':''})}
    else if(f.t==='tel')o.data[f.k]=f.k==='hostPhone'?'0551234567':c.phone;else if(f.t==='date')o.data[f.k]=new Date(ts+12*D).toISOString().slice(0,10);
    else if(f.t==='city')o.data[f.k]=f.k==='from'?(svc==='bus'?'صنعاء':'صنعاء'):(svc==='bus'?'الرياض':'جدة');else if(f.k==='hostIqamaNo')o.data[f.k]='24'+String(10000000+Math.floor(Math.random()*89999999));else o.data[f.k]=c.name});

@@ -75,7 +75,7 @@ const ago=ts=>{const s=(Date.now()-ts)/1000;if(s<60)return 'الآن';if(s<3600)
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 /* ---------- store ---------- */
-const KEY='miqat_demo_v2';
+const KEY='miqat_demo_v3';
 let S;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){/* quota: drop uploaded images, keep data */try{const c=JSON.parse(JSON.stringify(S));c.orders.forEach(o=>o.docs.forEach(d=>{if(d.src&&d.src.startsWith('data:'))d.src=''}));localStorage.setItem(KEY,JSON.stringify(c))}catch(_){}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return null}
